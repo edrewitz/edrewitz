@@ -1,18 +1,16 @@
 # Greetings!
 
-![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![CSharp](https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=dotnet&logoColor=8F00FF) ![Julia](https://img.shields.io/badge/Julia-B200ED?style=for-the-badge&logo=julia&logoColor=FFFFFF) ![Shell Script](https://img.shields.io/badge/shell_script-%23121011.svg?style=for-the-badge&logo=gnu-bash&logoColor=white)
+![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![Shell Script](https://img.shields.io/badge/shell_script-%23121011.svg?style=for-the-badge&logo=gnu-bash&logoColor=white) 
 
-***My name is Eric J. Drewitz and I am a Meteorologist with a hobby for software development. I mainly code in the Python programming language. Though I am starting to dabble in Shell Scripting, C# and Julia.*** 
+***My name is Eric J. Drewitz and I am a Meteorologist with a hobby for software development. I mainly code in the Python programming language. I am also starting to dabble in shell scripting.*** 
 
 My work focuses on developing packages to help fellow meteorologists and weather enthusiats access, analyze and visualize various types of weather and climate data. 
 
 # Various Creations of Mine
 
-![image](https://github.com/user-attachments/assets/da1b43c0-2b6a-4a5c-9eb4-f08b30cab42b)
-
-1) [***FireWxPy***](https://pypi.org/project/firewxpy/) - An open source Python package focused on weather data visualization that has a special emphasis on fire weather.
-
-2) [***WxData***](https://github.com/edrewitz/WxData/wiki) - An open source Python package consisting of data clients that downloads, pre-processes and post-processes a medley of open-source weather data. Has support for users working on VPNs and/or proxy server connections. Also has other tools to assist with analyzing weather data and assisting with automated workflows.
+1) [***WxData***](https://github.com/edrewitz/WxData/wiki) - An open-source Python package that is a one stop shop to assist users building ETL Pipelines for publicly available weather data. Additional tools to query, transform and fill gaps in data are found here as well as tools to assist you created Python automated workflows. 
+   
+2) [***FireWxPy***](https://pypi.org/project/firewxpy/) - An open source Python package focused on weather data visualization that has a special emphasis on fire weather.
 
 3) [***xmACIS2Py***](https://pypi.org/project/xmacis2py/) - An open source Python package focused on creating data visualizations of ACIS2 climate data (xmACIS2 in Python).
 
@@ -28,16 +26,6 @@ My work focuses on developing packages to help fellow meteorologists and weather
 | ***shapeography*** | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/shapeography.svg)](https://anaconda.org/conda-forge/shapeography) | [![PyPI Downloads](https://static.pepy.tech/personalized-badge/shapeography?period=total&units=INTERNATIONAL_SYSTEM&left_color=BLACK&right_color=GREEN&left_text=downloads)](https://pepy.tech/projects/shapeography) | 
 | ***PyClimo*** | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/pyclimo.svg)](https://anaconda.org/conda-forge/pyclimo) | [![PyPI Downloads](https://static.pepy.tech/personalized-badge/pyclimo?period=total&units=INTERNATIONAL_SYSTEM&left_color=BLACK&right_color=GREEN&left_text=downloads)](https://pepy.tech/projects/pyclimo) |
 
-
-
-
-<img src="https://github.com/edrewitz/OpenMeteoApi.NET/blob/master/icons/csharplogo.png?raw=true" width="225" alt="Alt text" />
-
-1) [***OpenMeteoApi.NET***](https://www.nuget.org/packages/OpenMeteoApiNet) - An open source package that is a C# interface with the Open-Meteo API. Recommend using this package for the back-end of C# weather applications that utilize the Open-Meteo API. 
-
-| ***Package*** | ***nuget downloads*** |
-| -------- | -------- |
-| ***OpenMeteoApi.NET***  | [![NuGet Downloads](https://img.shields.io/nuget/dt/OpenMeteoApiNet)](https://www.nuget.org/packages/OpenMeteoApiNet)  |
 
 ***I hope you find my libraries useful whether you are an operational meteorologist, researcher, academic etc. My goal is to make computer programming easier for fellow meteorologists, atmospheric scientists and climate scientists alike.*** 
 <!--

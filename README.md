@@ -10,7 +10,7 @@
 
 2) [***xmACIS2Py***](https://pypi.org/project/xmacis2py/) - An open source Python package focused on creating data visualizations of ACIS2 climate data (xmACIS2 in Python).
 
-3) [***shapeography***](https://pypi.org/project/shapeography/) - An open source Python package that has a client that automates the download and installation of cartographic files (has VPN/PROXY connection support). Also has tools to unzip these files and extract data from these cartographic files (i.e. .shp and .geojson files).
+3) [***shapeography***](https://pypi.org/project/shapeography/) - An open source Python package that has a client that automates the download and installation of cartographic files. Also has tools to unzip these files and extract data from these cartographic files (i.e. .shp and .geojson files).
 
 | ***Package*** | ***conda-forge (Anaconda) downloads*** | ***pip (pypi) downloads*** | 
 | -------- | -------- | -------- |

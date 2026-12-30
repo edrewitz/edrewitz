@@ -1,4 +1,4 @@
-# Greetings!
+# Hello!
 
 ***My name is Eric J. Drewitz and I am a Meteorologist with a hobby for software development. I mainly code in the Python programming language but dabble in other languages for learning.*** 
 

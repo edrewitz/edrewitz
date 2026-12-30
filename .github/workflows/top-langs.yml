@@ -41,6 +41,7 @@ jobs:
           import json
 
           EXCLUDE_REPOS = {"WxViz"}
+          EXCLUDE_LANGS = {"Jupyter Notebook"}
           MAX_LANGS = 8
 
           with open("langs.json", "r", encoding="utf-8") as f:
@@ -53,6 +54,8 @@ jobs:
                   continue
               for edge in repo["languages"]["edges"]:
                   lang = edge["node"]["name"]
+                  if lang in EXCLUDE_LANGS:
+                      continue
                   totals[lang] = totals.get(lang, 0) + edge["size"]
                   colors[lang] = edge["node"]["color"] or "#8b949e"
 

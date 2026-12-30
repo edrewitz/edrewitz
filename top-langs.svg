@@ -1,5 +1,5 @@
-<svg width="450" height="191" viewBox="0 0 450 191" xmlns="http://www.w3.org/2000/svg">
-  <rect x="0.5" y="0.5" width="449" height="190" rx="6" fill="#0d1117" stroke="#30363d"/>
+<svg width="450" height="167" viewBox="0 0 450 167" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0.5" y="0.5" width="449" height="166" rx="6" fill="#0d1117" stroke="#30363d"/>
   <text x="25" y="35" fill="#58a6ff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" font-weight="600">
     Most Used Languages
   </text>
@@ -7,17 +7,17 @@
     <rect x="25" y="55" width="400" height="10" rx="5"/>
   </clipPath>
   <g clip-path="url(#bar-clip)">
-    <rect x="25.00" y="55" width="242.83" height="10" fill="#3572A5"/><rect x="267.83" y="55" width="153.97" height="10" fill="#7355dd"/><rect x="421.80" y="55" width="1.19" height="10" fill="#012456"/><rect x="422.99" y="55" width="1.19" height="10" fill="#89e051"/><rect x="424.18" y="55" width="0.63" height="10" fill="#dea584"/><rect x="424.80" y="55" width="0.10" height="10" fill="#f1e05a"/><rect x="424.90" y="55" width="0.06" height="10" fill="#198CE7"/><rect x="424.96" y="55" width="0.04" height="10" fill="#663399"/>
+    <rect x="25.00" y="55" width="222.11" height="10" fill="#3572A5"/><rect x="247.11" y="55" width="174.56" height="10" fill="#7355dd"/><rect x="421.67" y="55" width="1.36" height="10" fill="#012456"/><rect x="423.03" y="55" width="1.34" height="10" fill="#89e051"/><rect x="424.37" y="55" width="0.63" height="10" fill="#dea584"/>
   </g>
   
       <circle cx="30" cy="86" r="5" fill="#3572A5"/>
       <text x="41" y="90" fill="#c9d1d9" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12">
-        Python <tspan fill="#8b949e">60.7%</tspan>
+        Python <tspan fill="#8b949e">55.5%</tspan>
       </text>
     
       <circle cx="240" cy="86" r="5" fill="#7355dd"/>
       <text x="251" y="90" fill="#c9d1d9" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12">
-        C# <tspan fill="#8b949e">38.5%</tspan>
+        C# <tspan fill="#8b949e">43.6%</tspan>
       </text>
     
       <circle cx="30" cy="110" r="5" fill="#012456"/>
@@ -33,21 +33,6 @@
       <circle cx="30" cy="134" r="5" fill="#dea584"/>
       <text x="41" y="138" fill="#c9d1d9" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12">
         Rust <tspan fill="#8b949e">0.2%</tspan>
-      </text>
-    
-      <circle cx="240" cy="134" r="5" fill="#f1e05a"/>
-      <text x="251" y="138" fill="#c9d1d9" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12">
-        JavaScript <tspan fill="#8b949e">0.0%</tspan>
-      </text>
-    
-      <circle cx="30" cy="158" r="5" fill="#198CE7"/>
-      <text x="41" y="162" fill="#c9d1d9" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12">
-        R <tspan fill="#8b949e">0.0%</tspan>
-      </text>
-    
-      <circle cx="240" cy="158" r="5" fill="#663399"/>
-      <text x="251" y="162" fill="#c9d1d9" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12">
-        CSS <tspan fill="#8b949e">0.0%</tspan>
       </text>
     
 </svg>

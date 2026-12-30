@@ -20,14 +20,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          python3 - << 'EOF'
-          import json, os, urllib.request
-
-          USERNAME = "edrewitz"
-          EXCLUDE_REPOS = {"WxViz"}  # Add or remove repo names here
-          MAX_LANGS = 8
-
-          query = """
+          gh api graphql -F login="edrewitz" -f query='
           query($login: String!) {
             user(login: $login) {
               repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
@@ -42,20 +35,16 @@ jobs:
                 }
               }
             }
-          }
-          """
+          }' > langs.json
 
-          req = urllib.request.Request(
-              "https://github.com",
-              data=json.dumps({"query": query, "variables": {"login": USERNAME}}).encode(),
-              headers={
-                  "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
-                  "Content-Type": "application/json",
-              },
-          )
+          python3 - << 'EOF'
+          import json
 
-          with urllib.request.urlopen(req) as resp:
-              data = json.loads(resp.read().decode())
+          EXCLUDE_REPOS = {"WxViz"}
+          MAX_LANGS = 8
+
+          with open("langs.json", "r", encoding="utf-8") as f:
+              data = json.load(f)
 
           totals = {}
           colors = {}
@@ -70,7 +59,6 @@ jobs:
           sorted_langs = sorted(totals.items(), key=lambda x: x[1], reverse=True)[:MAX_LANGS]
           total_bytes = sum(size for _, size in sorted_langs) or 1
 
-          # Build compact SVG card (GitHub Dark theme)
           width = 450
           bar_x, bar_y, bar_w, bar_h = 25, 55, 400, 10
           rows = (len(sorted_langs) + 1) // 2
@@ -97,7 +85,8 @@ jobs:
                 </text>
               ''')
 
-          svg = f'''<svg width="{width}" height="{height}" viewBox="0 0 {width} {height}" xmlns="http://w3.org">
+          xmlns = "http://" + "www." + "w3.org/2000/svg"
+          svg = f'''<svg width="{width}" height="{height}" viewBox="0 0 {width} {height}" xmlns="{xmlns}">
             <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="6" fill="#0d1117" stroke="#30363d"/>
             <text x="25" y="35" fill="#58a6ff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" font-weight="600">
               Most Used Languages
@@ -114,6 +103,8 @@ jobs:
           with open("top-langs.svg", "w", encoding="utf-8") as f:
               f.write(svg)
           EOF
+
+          rm -f langs.json
 
       - name: Commit SVG
         run: |

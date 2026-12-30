@@ -2,7 +2,7 @@ name: Update Top Languages SVG
 
 on:
   schedule:
-    - cron: '0 0 * * *' # Runs daily at midnight UTC
+    - cron: '0 0 * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -11,22 +11,109 @@ permissions:
   contents: write
 
 jobs:
-  build:
+  generate-svg:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - uses: anuraghazra/github-readme-stats@master
-        with:
-          card: top-langs
-          username: edrewitz
-          layout: compact
-          langs_count: 8
-          theme: tokyonight
-          exclude_repo: WxViz
-          path: top-langs.svg
+      - name: Generate top-langs.svg
         env:
-          PAT_1: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - << 'EOF'
+          import json, os, urllib.request
+
+          USERNAME = "edrewitz"
+          EXCLUDE_REPOS = {"WxViz"}  # Add or remove repo names here
+          MAX_LANGS = 8
+
+          query = """
+          query($login: String!) {
+            user(login: $login) {
+              repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
+                nodes {
+                  name
+                  languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
+                    edges {
+                      size
+                      node { name color }
+                    }
+                  }
+                }
+              }
+            }
+          }
+          """
+
+          req = urllib.request.Request(
+              "https://github.com",
+              data=json.dumps({"query": query, "variables": {"login": USERNAME}}).encode(),
+              headers={
+                  "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
+                  "Content-Type": "application/json",
+              },
+          )
+
+          with urllib.request.urlopen(req) as resp:
+              data = json.loads(resp.read().decode())
+
+          totals = {}
+          colors = {}
+          for repo in data["data"]["user"]["repositories"]["nodes"]:
+              if repo["name"] in EXCLUDE_REPOS:
+                  continue
+              for edge in repo["languages"]["edges"]:
+                  lang = edge["node"]["name"]
+                  totals[lang] = totals.get(lang, 0) + edge["size"]
+                  colors[lang] = edge["node"]["color"] or "#8b949e"
+
+          sorted_langs = sorted(totals.items(), key=lambda x: x[1], reverse=True)[:MAX_LANGS]
+          total_bytes = sum(size for _, size in sorted_langs) or 1
+
+          # Build compact SVG card (GitHub Dark theme)
+          width = 450
+          bar_x, bar_y, bar_w, bar_h = 25, 55, 400, 10
+          rows = (len(sorted_langs) + 1) // 2
+          height = 95 + rows * 24
+
+          bar_segments = []
+          curr_x = bar_x
+          for lang, size in sorted_langs:
+              seg_w = (size / total_bytes) * bar_w
+              bar_segments.append(f'<rect x="{curr_x:.2f}" y="{bar_y}" width="{seg_w:.2f}" height="{bar_h}" fill="{colors[lang]}"/>')
+              curr_x += seg_w
+
+          legend_items = []
+          for idx, (lang, size) in enumerate(sorted_langs):
+              pct = (size / total_bytes) * 100
+              col = idx % 2
+              row = idx // 2
+              lx = 25 + col * 210
+              ly = 90 + row * 24
+              legend_items.append(f'''
+                <circle cx="{lx + 5}" cy="{ly - 4}" r="5" fill="{colors[lang]}"/>
+                <text x="{lx + 16}" y="{ly}" fill="#c9d1d9" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12">
+                  {lang} <tspan fill="#8b949e">{pct:.1f}%</tspan>
+                </text>
+              ''')
+
+          svg = f'''<svg width="{width}" height="{height}" viewBox="0 0 {width} {height}" xmlns="http://w3.org">
+            <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="6" fill="#0d1117" stroke="#30363d"/>
+            <text x="25" y="35" fill="#58a6ff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" font-weight="600">
+              Most Used Languages
+            </text>
+            <clipPath id="bar-clip">
+              <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="5"/>
+            </clipPath>
+            <g clip-path="url(#bar-clip)">
+              {"".join(bar_segments)}
+            </g>
+            {"".join(legend_items)}
+          </svg>'''
+
+          with open("top-langs.svg", "w", encoding="utf-8") as f:
+              f.write(svg)
+          EOF
 
       - name: Commit SVG
         run: |

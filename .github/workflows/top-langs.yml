@@ -41,7 +41,7 @@ jobs:
           import json
 
           EXCLUDE_REPOS = {"WxViz"}
-          EXCLUDE_LANGS = {"Jupyter Notebook"}
+          EXCLUDE_LANGS = {"Jupyter Notebook", "YAML"}
           MAX_LANGS = 8
 
           with open("langs.json", "r", encoding="utf-8") as f:

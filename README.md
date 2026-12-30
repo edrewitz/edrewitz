@@ -4,6 +4,8 @@
 
 ***My name is Eric J. Drewitz and I am a Meteorologist with a hobby for software development. I mainly code in the Python programming language. I am also starting to dabble in shell scripting and web development.*** 
 
+![Top Languages](./top-langs.svg)
+
 # Various Creations of Mine
 
 1) [***WxData***](https://github.com/edrewitz/WxData/wiki) - An open-source Python package that is a one stop shop to assist users building ETL Pipelines for publicly available weather data. Additional tools to query, transform and fill gaps in data are found here as well as tools to assist you created Python automated workflows. 

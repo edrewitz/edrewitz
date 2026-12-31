@@ -7,17 +7,17 @@
     <rect x="25" y="55" width="400" height="10" rx="5"/>
   </clipPath>
   <g clip-path="url(#bar-clip)">
-    <rect x="25.00" y="55" width="222.11" height="10" fill="#3572A5"/><rect x="247.11" y="55" width="174.56" height="10" fill="#7355dd"/><rect x="421.67" y="55" width="1.36" height="10" fill="#012456"/><rect x="423.03" y="55" width="1.34" height="10" fill="#89e051"/><rect x="424.37" y="55" width="0.63" height="10" fill="#dea584"/>
+    <rect x="25.00" y="55" width="223.63" height="10" fill="#3572A5"/><rect x="248.63" y="55" width="173.07" height="10" fill="#7355dd"/><rect x="421.70" y="55" width="1.34" height="10" fill="#012456"/><rect x="423.04" y="55" width="1.33" height="10" fill="#89e051"/><rect x="424.38" y="55" width="0.62" height="10" fill="#dea584"/>
   </g>
   
       <circle cx="30" cy="86" r="5" fill="#3572A5"/>
       <text x="41" y="90" fill="#c9d1d9" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12">
-        Python <tspan fill="#8b949e">55.5%</tspan>
+        Python <tspan fill="#8b949e">55.9%</tspan>
       </text>
     
       <circle cx="240" cy="86" r="5" fill="#7355dd"/>
       <text x="251" y="90" fill="#c9d1d9" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12">
-        C# <tspan fill="#8b949e">43.6%</tspan>
+        C# <tspan fill="#8b949e">43.3%</tspan>
       </text>
     
       <circle cx="30" cy="110" r="5" fill="#012456"/>
